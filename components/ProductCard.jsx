@@ -13,7 +13,7 @@ export default function ProductCard({ p, priority = false }) {
         {p.images[1] && <Image src={p.images[1]} alt="" fill sizes="(max-width: 700px) 50vw, 25vw" className="img-b" />}
         <span className="chip">{p.tag}</span>
       </Link>
-      <button className="quick" onClick={() => add(p, "S")}>+ Añadir rápido (S)</button>
+      <button className="quick" onClick={() => add(p, "S")}>+ Pre-ordenar rápido (S)</button>
       <div className="card-info">
         <Link href={`/producto/${p.slug}`}>{p.name}</Link>
         <span className="swatch" style={{ background: p.swatch }} title={p.color} />

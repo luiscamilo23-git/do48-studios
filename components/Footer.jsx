@@ -26,7 +26,6 @@ export default function Footer() {
           <span className="label">Social</span>
           <a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a>
           <a href="https://tiktok.com" target="_blank" rel="noreferrer">TikTok</a>
-          <a href="https://wa.me/573000000000" target="_blank" rel="noreferrer">WhatsApp</a>
         </div>
       </div>
       <div className="footer-bottom">

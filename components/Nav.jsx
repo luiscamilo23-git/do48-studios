@@ -29,7 +29,7 @@ export default function Nav() {
       </Link>
       <div className="nav-right">
         <a href="https://instagram.com" target="_blank" rel="noreferrer" className="hide-sm">Instagram</a>
-        <button className="link" onClick={() => setOpen(true)}>Carrito ({count})</button>
+        <button className="link" onClick={() => setOpen(true)}>Pre-orden ({count})</button>
       </div>
     </header>
   );

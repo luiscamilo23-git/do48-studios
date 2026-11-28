@@ -47,12 +47,12 @@ export default async function ProductPage({ params }) {
           <h1 className="pdp-title">{p.name}</h1>
           <div className="pdp-meta">
             <span className="pdp-price chrome-text">{formatCOP(p.price)}</span>
-            <span className="muted small">COP · Precio único</span>
+            <span className="muted small">COP · Precio estimado</span>
           </div>
           <div className="pdp-color">
             <span className="swatch lg" style={{ background: p.swatch }} />
             <span>{p.color}</span>
-            <span className="chip static">{p.tag}</span>
+            <span className="chip static">Pre-orden</span>
           </div>
           <p className="pdp-desc">{p.desc}</p>
 
@@ -61,7 +61,7 @@ export default async function ProductPage({ params }) {
           <div className="perks">
             <div><Sparkle size={14} /><span>Edición<br />limitada</span></div>
             <div><Sparkle size={14} /><span>Hecho en<br />Medellín</span></div>
-            <div><Sparkle size={14} /><span>Envíos a<br />toda Colombia</span></div>
+            <div><Sparkle size={14} /><span>Sin pago<br />anticipado</span></div>
           </div>
 
           <div className="acc">
@@ -82,11 +82,11 @@ export default async function ProductPage({ params }) {
               </ul>
             </details>
             <details>
-              <summary>Envíos y cambios</summary>
+              <summary>¿Cómo funciona la pre-orden?</summary>
               <ul>
-                <li>Medellín: 1–2 días hábiles</li>
-                <li>Resto de Colombia: 2–5 días hábiles</li>
-                <li>Cambios de talla dentro de 8 días</li>
+                <li>Eliges la pieza y tu talla, y dejas tus datos</li>
+                <li>No se hace ningún cobro hoy</li>
+                <li>Si el drop sale a producción, te contactamos primero para confirmar</li>
               </ul>
             </details>
           </div>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Sparkle from "@/components/Sparkle";
 import Shop from "@/components/Shop";
+import OrbitHero from "@/components/OrbitHero";
 import ProductCard from "@/components/ProductCard";
 import { products } from "@/lib/products";
 
@@ -13,36 +14,14 @@ const look = ["/img/sol-wide.webp", "/img/silverstar-1.webp", "/img/fresa-1.webp
 export default function Home() {
   return (
     <>
-      {/* HERO */}
-      <section className="hero">
-        <div className="hero-grid">
-          <div className="hero-main">
-            <Image src="/img/stars-1.webp" alt="Twin Stars Crop — DO48 Studios" fill priority sizes="(max-width:900px) 100vw, 60vw" className="kenburns" />
-            <div className="hero-copy">
-              <span className="label">Drop 01 — Medellín</span>
-              <h1 className="hero-title">Elevated<br /><em>basics</em></h1>
-              <Link href="#tienda" className="btn btn-chrome">Comprar ahora ↗</Link>
-            </div>
-          </div>
-          <div className="hero-side">
-            <Image src="/img/silverstar-2.webp" alt="Silver Star Tee" fill priority sizes="(max-width:900px) 50vw, 25vw" />
-          </div>
-          <div className="hero-vert" aria-hidden="true">
-            <span>NEW DROP —</span><span className="chrome-text">26</span>
-          </div>
-          <div className="hero-chrome">
-            <Image src="/img/chrome.webp" alt="" fill sizes="(max-width:900px) 50vw, 25vw" />
-            <span className="label">7 piezas · $85.000</span>
-          </div>
-        </div>
-      </section>
+      <OrbitHero />
 
       {/* MARQUEE */}
       <div className="marquee" aria-hidden="true">
         <div className="marquee-track">
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="marquee-group">
-              {["DO48 STUDIOS", "ELEVATED BASICS", "MEDELLÍN", "DROP 01", "EDICIÓN LIMITADA", "ENVÍOS A TODA COLOMBIA"].map((t) => (
+              {["DO48 STUDIOS", "ELEVATED BASICS", "MEDELLÍN", "DROP 01", "EDICIÓN LIMITADA", "PRE-ORDEN ABIERTA"].map((t) => (
                 <span key={t}>{t}<Sparkle size={16} /></span>
               ))}
             </div>
@@ -76,6 +55,24 @@ export default function Home() {
             <span className="label">Medellín, CO</span>
           </div>
         </Reveal>
+      </section>
+
+      {/* COMO FUNCIONA */}
+      <section className="section how" id="como-funciona">
+        <Reveal className="sec-head"><h2 className="h2">Pre-orden <em>sin compromiso</em></h2><span className="muted">Drop 01 · prototipo</span></Reveal>
+        <div className="how-grid">
+          {[
+            ["01", "Elige tu pieza", "Escoge las camisetas y la talla que quieres."],
+            ["02", "Deja tus datos", "Nombre y celular. No pagas nada hoy."],
+            ["03", "Te avisamos primero", "Si el drop sale a producción, te contactamos para confirmar y pagar."],
+          ].map(([n, t, d], i) => (
+            <Reveal key={n} className="how-step" delay={i * 120}>
+              <span className="how-num chrome-text">{n}</span>
+              <h3>{t}</h3>
+              <p className="muted">{d}</p>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       {/* SPLIT LIGHT / DARK */}
@@ -124,10 +121,8 @@ export default function Home() {
       {/* CTA */}
       <section className="cta">
         <Reveal className="cta-inner">
-          <h2>Acceso anticipado a nuevos drops,<br />ediciones limitadas y ofertas exclusivas.</h2>
-          <a className="btn btn-dark" href="https://wa.me/573000000000?text=Hola%20DO48%2C%20quiero%20recibir%20los%20nuevos%20drops" target="_blank" rel="noreferrer">
-            Unirme por WhatsApp ↗
-          </a>
+          <h2>Ayúdanos a decidir qué piezas producir.<br />Pre-ordena hoy, sin pagar nada.</h2>
+          <Link className="btn btn-dark" href="#tienda">Hacer mi pre-orden ↗</Link>
         </Reveal>
         <span className="cta-mark" aria-hidden="true">DO48</span>
       </section>

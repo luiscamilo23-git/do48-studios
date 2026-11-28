@@ -1,18 +1,13 @@
 "use client";
 import { useState } from "react";
-import { SIZES, WHATSAPP, formatCOP } from "@/lib/products";
+import { SIZES, formatCOP } from "@/lib/products";
 import { useCart } from "./Cart";
 
 export default function AddToCart({ p }) {
   const [size, setSize] = useState(null);
   const [warn, setWarn] = useState(false);
   const { add } = useCart();
-  const need = () => { if (!size) { setWarn(true); return false; } return true; };
-  const buyNow = () => {
-    if (!need()) return;
-    const msg = `Hola DO48 Studios ✦ Quiero la ${p.name} en talla ${size} (${formatCOP(p.price)}).`;
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
-  };
+  const go = (toForm) => { if (!size) { setWarn(true); return; } add(p, size, toForm); };
   return (
     <>
       <div className="atc">
@@ -37,13 +32,14 @@ export default function AddToCart({ p }) {
           ))}
         </div>
         {warn && !size && <span className="warn">Selecciona una talla</span>}
-        <button className="btn btn-chrome w-full" onClick={() => need() && add(p, size)}>Añadir al carrito — {formatCOP(p.price)}</button>
-        <button className="btn btn-ghost w-full" onClick={buyNow}>Comprar directo por WhatsApp ↗</button>
+        <button className="btn btn-chrome w-full" onClick={() => go(true)}>Pre-ordenar ahora ✦</button>
+        <button className="btn btn-ghost w-full" onClick={() => go(false)}>Añadir a mi pre-orden</button>
+        <p className="muted small center">Sin pago anticipado · Solo reservas tu interés</p>
       </div>
       <div className="sticky-buy">
-        <div><strong>{p.name}</strong><span className="muted">{formatCOP(p.price)}</span></div>
-        <button className="btn btn-chrome" onClick={() => need() ? add(p, size) : window.scrollTo({ top: 0, behavior: "smooth" })}>
-          {size ? `Añadir · ${size}` : "Elegir talla"}
+        <div><strong>{p.name}</strong><span className="muted">Pre-orden · {formatCOP(p.price)}</span></div>
+        <button className="btn btn-chrome" onClick={() => (size ? add(p, size, true) : window.scrollTo({ top: 0, behavior: "smooth" }))}>
+          {size ? `Pre-ordenar · ${size}` : "Elegir talla"}
         </button>
       </div>
     </>
